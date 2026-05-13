@@ -1,23 +1,22 @@
 const express = require("express")
-
 const app = express();
 
-app.use("/hello", (req, res) => {
-    res.send("Hello Hell hello!")
+const { adminAuth, userAuth } = require('./middlewares/auth')
+
+app.use("/admin", adminAuth)
+
+app.get("/user/getData", userAuth, (req, res) => {
+    res.send("User Data!")
 })
 
-app.use("/test", (req, res) => {
-    res.send("Hello World fron the Test!")
+app.get("/admin/getAllData", (req, res) => {
+    res.send("Admin All Data!")
 })
 
-app.use("/xyz", (req, res) => {
-    res.send("Hello World fron the XYZ!")
+app.get("/admin/deleteAlldata", (req, res) => {
+    res.send("Deleted All Data!")
 })
 
-app.use("/", (req, res) => {
-    res.send("Hello World fron the Dashboard!")
-})
-
-app.listen(7777, () => {
-    console.log("Server Successfully running on port number 7777")
+app.listen(2822, () => {
+    console.log("Server Successfully running on port number 2822")
 })
