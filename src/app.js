@@ -1,22 +1,32 @@
+require("dotenv").config();
 const express = require("express")
+const connectDB = require("./config/database")
 const app = express();
+const User = require("./models/user");
 
-const { adminAuth, userAuth } = require('./middlewares/auth')
-
-app.use("/admin", adminAuth)
-
-app.get("/user/getData", userAuth, (req, res) => {
-    res.send("User Data!")
+app.post("/signup", async (req, res) => {
+    // const userObj = {
+    const user = new User({
+        firstName: "Ranbir",
+        lastName: "Kapoor",
+        emailId: "ranbir@kapoor.com",
+        password: "ranbir@123",
+    });
+    try {
+        await user.save()
+        res.send("User Registered Successfully!")
+    } catch (error) {
+        res.status(400).send("User Registration Failed!", error)
+    }
 })
 
-app.get("/admin/getAllData", (req, res) => {
-    res.send("Admin All Data!")
+
+connectDB().then(() => {
+    console.log("Database Connected Successfully!");
+    app.listen(process.env.PORT, () => {
+        console.log("Server Successfully running on port number: ", process.env.PORT)
+    })
+}).catch((err) => {
+    console.log("Database Connection Failed!", err)
 })
 
-app.get("/admin/deleteAlldata", (req, res) => {
-    res.send("Deleted All Data!")
-})
-
-app.listen(2822, () => {
-    console.log("Server Successfully running on port number 2822")
-})
